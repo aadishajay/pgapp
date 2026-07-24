@@ -1079,7 +1079,7 @@ fn parse_year_month(s: &str) -> Option<(i32, u32)> {
     let (y, m) = s.split_once('-')?;
     let year: i32 = y.parse().ok()?;
     let month: u32 = m.parse().ok()?;
-    if (1..=12).contains(&month) {
+    if year >= 1 && (1..=12).contains(&month) {
         Some((year, month))
     } else {
         None
